@@ -1,13 +1,16 @@
-\documentclass[10pt,a4paper]{article}
-\usepackage[margin=0.85cm]{geometry}
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[top=0.7cm, bottom=0.7cm, left=0.85cm, right=0.85cm]{geometry}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
 \usepackage{tabularx}
+\usepackage{parskip}
 
-\renewcommand{\baselinestretch}{0.95}
-\titlespacing*{\section}{0pt}{0.3em}{0.2em}
-\setlist[itemize]{topsep=0.08em, itemsep=0.08em, leftmargin=1.2em}
+\renewcommand{\baselinestretch}{1.08}
+\titlespacing*{\section}{0pt}{0.55em}{0.35em}
+\setlist[itemize]{topsep=0.12em, itemsep=0.16em, leftmargin=1.3em, parsep=0pt}
+\setlength{\parskip}{0.1em}
+\setlength{\parindent}{0pt}
 
 \titleformat{\section}{\bfseries\scshape\large}{}{0em}{}[\titlerule]
 \pagestyle{empty}
@@ -18,7 +21,7 @@
 % Header
 %====================
 \begin{center}
-    {\LARGE \textbf{Alex Johnson}} \\
+    {\LARGE \textbf{Alex Johnson}} \\[0.25em]
     \href{mailto:alex.johnson@example.com}{alex.johnson@example.com} \;|\;
     +1-555-019-2834 \;|\;
     \href{https://www.linkedin.com}{LinkedIn} \;|\;
@@ -27,15 +30,17 @@
     San Francisco, CA
 \end{center}
 
+\vspace{0.1em}
+
 %====================
 \section*{Professional Summary}
-Software Engineer with extensive experience in architecting and delivering high-performance full-stack web applications, RESTful APIs, and distributed microservices. Proficient in modern JavaScript/TypeScript, Python, and cloud infrastructure, with a strong focus on system performance, code quality, and scalable database architectures.
+Results-driven Data Platform Engineer (Mid-Level) with proven expertise in building high-performance, scalable web applications, robust REST APIs, and end-to-end software solutions aligned with startup's engineering requirements. Core competencies include Kubernetes, Python, Docker, CI/CD, SQL, cloud deployment (AWS EC2/S3), and clean, maintainable architecture practices.
 
 %====================
 \section*{Education}
 \begin{tabularx}{\textwidth}{@{} l X r @{}}
 \textbf{B.S. in Computer Science} & University of California & 2020 -- 2024 \\
- & GPA: 3.8 / 4.0 & \\[0.1em]
+ & GPA: 3.8 / 4.0 & \\[0.15em]
 \end{tabularx}
 
 %====================
@@ -43,7 +48,7 @@ Software Engineer with extensive experience in architecting and delivering high-
 \textbf{Languages:} JavaScript, TypeScript, Python, Java, SQL, Go (Basic) \\
 \textbf{Frontend:} React.js, Next.js, HTML5, CSS3, Tailwind CSS, Redux Toolkit \\
 \textbf{Backend:} Node.js, Express.js, FastAPI, Django, REST APIs, GraphQL, Microservices \\
-\textbf{Databases:} PostgreSQL, MongoDB, Redis, MySQL, Query Optimization \\
+\textbf{Database:} PostgreSQL, MongoDB, Redis, MySQL, Query Optimization \\
 \textbf{DevOps \& Cloud:} Docker, Kubernetes, AWS (EC2, S3, RDS), CI/CD, Git, GitHub Actions \\
 \textbf{Core CS:} Data Structures \& Algorithms, Object-Oriented Design, System Architecture
 
@@ -83,6 +88,7 @@ Software Engineer with extensive experience in architecting and delivering high-
 \begin{itemize}
     \item Winner of University Hackathon 2023 for best real-time developer productivity tool.
     \item Active open-source contributor to popular developer libraries and tooling ecosystems.
+    \item Mentored 3 junior engineers on API design patterns, reducing team onboarding time by 40\%.
 \end{itemize}
 
 \end{document}

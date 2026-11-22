@@ -20,9 +20,7 @@ def _escape_latex(text: str) -> str:
     if not text:
         return ""
     s = str(text)
-    # Replace backslashes first
     s = s.replace("\\", "\\textbackslash{}")
-    # Replace other specials
     specials = {
         "&": "\\&",
         "%": "\\%",
@@ -46,15 +44,18 @@ def build_latex_from_candidate_data(
     location: str = "",
     linkedin: str = "",
     github: str = "",
+    leetcode: str = "",
+    portfolio: str = "",
     summary: str = "",
     skills: dict[str, list[str]] | None = None,
     experience: list[dict[str, Any]] | None = None,
     education: list[dict[str, Any]] | None = None,
     projects: list[dict[str, Any]] | None = None,
+    achievements: list[str] | None = None,
 ) -> str:
     """
     Construct a complete, compilable LaTeX resume string matching the
-    high-standard 1-page Overleaf layout for a specific candidate.
+    high-standard full-page Overleaf layout for a specific candidate.
     """
     name_clean = _escape_latex(candidate_name or "Candidate Name")
 
@@ -65,11 +66,17 @@ def build_latex_from_candidate_data(
     if phone:
         header_parts.append(_escape_latex(phone))
     if linkedin:
-        clean_li = linkedin if linkedin.startswith("http") else f"https://{linkedin}"
+        clean_li = linkedin if linkedin.startswith("http") else f"https://linkedin.com/in/{linkedin.lstrip('/')}"
         header_parts.append(f"\\href{{{clean_li}}}{{LinkedIn}}")
     if github:
-        clean_gh = github if github.startswith("http") else f"https://{github}"
+        clean_gh = github if github.startswith("http") else f"https://github.com/{github.lstrip('/')}"
         header_parts.append(f"\\href{{{clean_gh}}}{{GitHub}}")
+    if leetcode:
+        clean_lc = leetcode if leetcode.startswith("http") else f"https://leetcode.com/{leetcode.lstrip('/')}"
+        header_parts.append(f"\\href{{{clean_lc}}}{{LeetCode}}")
+    if portfolio:
+        clean_pf = portfolio if portfolio.startswith("http") else f"https://{portfolio}"
+        header_parts.append(f"\\href{{{clean_pf}}}{{Portfolio}}")
 
     header_contacts_str = " \\;|\\; ".join(header_parts)
     location_str = f"\\\\ \n    {_escape_latex(location)}" if location else ""
@@ -89,11 +96,11 @@ def build_latex_from_candidate_data(
             inst = _escape_latex(ed.get("institution") or ed.get("college") or ed.get("school") or "University")
             yr = _escape_latex(str(ed.get("year") or ed.get("duration") or "2020 -- 2024"))
             gpa = ed.get("gpa") or ed.get("cgpa") or ed.get("percentage")
-            gpa_line = f" & {_escape_latex(str(gpa))} & \\\\[0.1em]" if gpa else " & & \\\\[0.1em]"
+            gpa_line = f" & {_escape_latex(str(gpa))} & \\\\[0.15em]" if gpa else " & & \\\\[0.15em]"
             edu_rows.append(f"\\textbf{{{deg}}} & {inst} & {yr} \\\\\n{gpa_line}")
     else:
         edu_rows.append(
-            "\\textbf{B.S. in Computer Science} & University & 2020 -- 2024 \\\\\n & & \\\\[0.1em]"
+            "\\textbf{B.S. in Computer Science} & University & 2020 -- 2024 \\\\\n & & \\\\[0.15em]"
         )
     edu_str = "\n".join(edu_rows)
 
@@ -103,22 +110,25 @@ def build_latex_from_candidate_data(
         if skills.get("languages"):
             skill_lines.append(f"\\textbf{{Languages:}} {', '.join(_escape_latex(s) for s in skills['languages'])}")
         if skills.get("frameworks"):
-            skill_lines.append(f"\\textbf{{Frontend/Frameworks:}} {', '.join(_escape_latex(s) for s in skills['frameworks'])}")
+            skill_lines.append(f"\\textbf{{Frontend:}} {', '.join(_escape_latex(s) for s in skills['frameworks'])}")
         if skills.get("backend"):
             skill_lines.append(f"\\textbf{{Backend:}} {', '.join(_escape_latex(s) for s in skills['backend'])}")
         if skills.get("databases"):
-            skill_lines.append(f"\\textbf{{Databases:}} {', '.join(_escape_latex(s) for s in skills['databases'])}")
+            skill_lines.append(f"\\textbf{{Database:}} {', '.join(_escape_latex(s) for s in skills['databases'])}")
         if skills.get("tools"):
-            skill_lines.append(f"\\textbf{{DevOps \\& Tools:}} {', '.join(_escape_latex(s) for s in skills['tools'])}")
+            skill_lines.append(f"\\textbf{{AI \\& Tools:}} {', '.join(_escape_latex(s) for s in skills['tools'])}")
+        if skills.get("core_cs"):
+            skill_lines.append(f"\\textbf{{Core CS:}} {', '.join(_escape_latex(s) for s in skills['core_cs'])}")
         if not skill_lines and skills.get("all"):
             skill_lines.append(f"\\textbf{{Technical Skills:}} {', '.join(_escape_latex(s) for s in skills['all'][:15])}")
 
     if not skill_lines:
         skill_lines = [
             "\\textbf{Languages:} Python, JavaScript, TypeScript, Java, SQL",
-            "\\textbf{Frameworks:} React.js, Node.js, Express.js, FastAPI, Next.js",
-            "\\textbf{Databases:} PostgreSQL, MongoDB, Redis, MySQL",
+            "\\textbf{Frontend:} React.js, Node.js, Express.js, FastAPI, Next.js",
+            "\\textbf{Database:} PostgreSQL, MongoDB, Redis, MySQL",
             "\\textbf{DevOps \\& Tools:} Docker, Git, GitHub Actions, AWS, CI/CD",
+            "\\textbf{Core CS:} Data Structures \\& Algorithms, OOP, System Design",
         ]
     skills_str = " \\\\\n".join(skill_lines)
 
@@ -141,7 +151,7 @@ def build_latex_from_candidate_data(
                     f"Engineered resilient API endpoints and optimized database operations, improving execution latency.",
                 ]
 
-            bullet_items = "\n".join(f"    \\item {_escape_latex(b)}" for b in bullets[:4])
+            bullet_items = "\n".join(f"    \\item {_escape_latex(b)}" for b in bullets[:5])
             exp_blocks.append(
                 f"\\textbf{{{role}}} \\hfill {comp} \\hfill {dur}\n"
                 f"\\begin{{itemize}}\n"
@@ -179,7 +189,7 @@ def build_latex_from_candidate_data(
                     "Designed scalable backend schemas and comprehensive API test suites to guarantee reliability.",
                 ]
 
-            bullet_items = "\n".join(f"    \\item {_escape_latex(b)}" for b in bullets[:3])
+            bullet_items = "\n".join(f"    \\item {_escape_latex(b)}" for b in bullets[:4])
             proj_blocks.append(
                 f"\\textbf{{{title}}}{stack_str}{link_str}{yr_str}\n"
                 f"\\begin{{itemize}}\n"
@@ -196,17 +206,32 @@ def build_latex_from_candidate_data(
         )
     proj_str = "\n\n".join(proj_blocks)
 
-    # Assemble Document
-    tex = f"""\\documentclass[10pt,a4paper]{{article}}
-\\usepackage[margin=0.85cm]{{geometry}}
+    # Build Achievements section
+    ach_section = ""
+    if achievements:
+        ach_items = "\n".join(f"    \\item {_escape_latex(a)}" for a in achievements[:8])
+        ach_section = f"""%====================
+\\section*{{Achievements \\& Key Strengths}}
+\\begin{{itemize}}
+{ach_items}
+\\end{{itemize}}
+
+"""
+
+    # Assemble Document — spacious layout for full-page coverage
+    tex = f"""\\documentclass[10.5pt,a4paper]{{article}}
+\\usepackage[top=0.7cm, bottom=0.7cm, left=0.85cm, right=0.85cm]{{geometry}}
 \\usepackage{{enumitem}}
 \\usepackage[hidelinks]{{hyperref}}
 \\usepackage{{titlesec}}
 \\usepackage{{tabularx}}
+\\usepackage{{parskip}}
 
-\\renewcommand{{\\baselinestretch}}{{0.95}}
-\\titlespacing*{{\\section}}{{0pt}}{{0.3em}}{{0.2em}}
-\\setlist[itemize]{{topsep=0.08em, itemsep=0.08em, leftmargin=1.2em}}
+\\renewcommand{{\\baselinestretch}}{{1.08}}
+\\titlespacing*{{\\section}}{{0pt}}{{0.55em}}{{0.35em}}
+\\setlist[itemize]{{topsep=0.12em, itemsep=0.16em, leftmargin=1.3em, parsep=0pt}}
+\\setlength{{\\parskip}}{{0.1em}}
+\\setlength{{\\parindent}}{{0pt}}
 
 \\titleformat{{\\section}}{{\\bfseries\\scshape\\large}}{{}}{{0em}}{{}}[\\titlerule]
 \\pagestyle{{empty}}
@@ -217,9 +242,11 @@ def build_latex_from_candidate_data(
 % Header
 %====================
 \\begin{{center}}
-    {{\\LARGE \\textbf{{{name_clean}}}}} \\\\
+    {{\\LARGE \\textbf{{{name_clean}}}}} \\\\[0.25em]
     {header_contacts_str}{location_str}
 \\end{{center}}
+
+\\vspace{{0.1em}}
 
 %====================
 \\section*{{Professional Summary}}
@@ -237,13 +264,14 @@ def build_latex_from_candidate_data(
 
 %====================
 \\section*{{Professional Experience}}
+
 {exp_str}
 
 %====================
 \\section*{{Projects}}
+
 {proj_str}
 
-\\end{{document}}
+{ach_section}\\end{{document}}
 """
     return tex
-

@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, NavLink, Route, Routes, useNavigate } from "react-router-dom";
-import { BriefcaseIcon, CheckCircleIcon, LayoutDashboardIcon, SettingsIcon, ListIcon, EyeIcon, EyeOffIcon, MenuIcon, XIcon } from "lucide-react";
+import { BriefcaseIcon, CheckCircleIcon, LayoutDashboardIcon, SettingsIcon, ListIcon, EyeIcon, EyeOffIcon, MenuIcon, XIcon, ArrowRightIcon, Wand2Icon, BrainIcon, RocketIcon, SparklesIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import Dashboard from "./pages/Dashboard";
 import Jobs from "./pages/Jobs";
@@ -8,11 +8,11 @@ import Applications from "./pages/Applications";
 import ApprovalQueue from "./pages/ApprovalQueue";
 import Settings from "./pages/Settings";
 import { useAuthStore } from "./store/auth";
-import { authApi, notificationsApi } from "./api/client";
-import { useState } from "react";
+import { authApi, notificationsApi, profileApi } from "./api/client";
+import { useState, useEffect } from "react";
 import Interview from "./pages/Interview";
 import InstantTailor from "./pages/InstantTailor";
-import { BrainIcon, Wand2Icon } from "lucide-react";
+import ProfileSetup from "./pages/ProfileSetup";
 
 const qc = new QueryClient({
   defaultOptions: {
@@ -542,6 +542,184 @@ function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+// ─── Onboarding Tour ──────────────────────────────────────────────────────────
+const TOUR_STEPS = [
+  {
+    icon: RocketIcon,
+    title: "Welcome to Job Agent! 🎉",
+    desc: "Your AI-powered job application system. Let's show you how everything works in 60 seconds.",
+    color: "bg-blue-600",
+  },
+  {
+    icon: BrainIcon,
+    title: "AI Finds Jobs For You",
+    desc: "Go to Dashboard → Run Agent. The AI scans LinkedIn, Indeed & Naukri and matches jobs to your skills automatically.",
+    color: "bg-purple-600",
+  },
+  {
+    icon: Wand2Icon,
+    title: "Instant Resume Tailoring",
+    desc: "Paste any job description in Tailor Resume and get a perfectly tailored PDF in seconds — your skills highlighted for that exact role.",
+    color: "bg-indigo-600",
+  },
+  {
+    icon: CheckCircleIcon,
+    title: "You're in Control",
+    desc: "Every matched job lands in Approvals. Review the tailored resume, then click Approve & Apply. The AI applies for you!",
+    color: "bg-green-600",
+  },
+  {
+    icon: SparklesIcon,
+    title: "Interview Prep",
+    desc: "Use the Interview tab to practice with AI-generated questions specific to each job you applied for. Get a score and feedback.",
+    color: "bg-orange-600",
+  },
+];
+
+function OnboardingTour({ onDone }: { onDone: () => void }) {
+  const [step, setStep] = useState(0);
+  const current = TOUR_STEPS[step];
+  const Icon = current.icon;
+  const isLast = step === TOUR_STEPS.length - 1;
+
+  return (
+    <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+        {/* Progress bar */}
+        <div className="h-1.5 bg-gray-100">
+          <div
+            className="h-full bg-blue-500 transition-all duration-500"
+            style={{ width: `${((step + 1) / TOUR_STEPS.length) * 100}%` }}
+          />
+        </div>
+
+        <div className="p-8">
+          {/* Icon */}
+          <div className={`w-14 h-14 ${current.color} rounded-2xl flex items-center justify-center mb-5 shadow-lg`}>
+            <Icon className="w-7 h-7 text-white" />
+          </div>
+
+          {/* Step dots */}
+          <div className="flex gap-1.5 mb-4">
+            {TOUR_STEPS.map((_, i) => (
+              <div
+                key={i}
+                className={`h-1.5 rounded-full transition-all ${i === step ? "w-6 bg-blue-500" : i < step ? "w-3 bg-blue-200" : "w-3 bg-gray-200"}`}
+              />
+            ))}
+          </div>
+
+          <h2 className="text-xl font-bold text-gray-900 mb-2">{current.title}</h2>
+          <p className="text-gray-500 text-sm leading-relaxed">{current.desc}</p>
+
+          <div className="flex items-center justify-between mt-8">
+            <button
+              onClick={onDone}
+              className="text-sm text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              Skip tour
+            </button>
+            <button
+              onClick={() => {
+                if (isLast) onDone();
+                else setStep(s => s + 1);
+              }}
+              className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm"
+            >
+              {isLast ? "Let's go!" : "Next"}
+              <ArrowRightIcon className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Profile Gate ─────────────────────────────────────────────────────────────
+// Shows ProfileSetup wizard if user hasn't set up their profile yet.
+// Shows OnboardingTour once after profile setup (or on first login if already has profile).
+function ProfileGate({ children }: { children: React.ReactNode }) {
+  const { user } = useAuthStore();
+  const [profileChecked, setProfileChecked] = useState(false);
+  const [needsProfile, setNeedsProfile] = useState(false);
+  const [showTour, setShowTour] = useState(false);
+
+  useEffect(() => {
+    if (!user?.id) return;
+
+    const tourKey = `tour_done_${user.id}`;
+    const profileKey = `profile_complete_${user.id}`;
+
+    // Fast path: localStorage says profile is done
+    if (localStorage.getItem(profileKey) === "true") {
+      setNeedsProfile(false);
+      setProfileChecked(true);
+      // Show tour once after profile done
+      if (!localStorage.getItem(tourKey)) {
+        setShowTour(true);
+      }
+      return;
+    }
+
+    // Verify with backend
+    profileApi.get().then(res => {
+      const hasProfile = res.data.has_profile;
+      if (hasProfile) {
+        localStorage.setItem(profileKey, "true");
+        setNeedsProfile(false);
+        if (!localStorage.getItem(tourKey)) {
+          setShowTour(true);
+        }
+      } else {
+        setNeedsProfile(true);
+      }
+      setProfileChecked(true);
+    }).catch(() => {
+      // If API fails, skip the gate gracefully
+      setNeedsProfile(false);
+      setProfileChecked(true);
+    });
+  }, [user?.id]);
+
+  const handleProfileComplete = () => {
+    if (user?.id) {
+      localStorage.setItem(`profile_complete_${user.id}`, "true");
+    }
+    setNeedsProfile(false);
+    setShowTour(true);
+  };
+
+  const handleTourDone = () => {
+    if (user?.id) {
+      localStorage.setItem(`tour_done_${user.id}`, "true");
+    }
+    setShowTour(false);
+  };
+
+  if (!profileChecked) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm text-gray-500">Loading your profile...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (needsProfile) {
+    return <ProfileSetup onComplete={handleProfileComplete} />;
+  }
+
+  return (
+    <>
+      {showTour && <OnboardingTour onDone={handleTourDone} />}
+      {children}
+    </>
+  );
+}
+
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuthStore();
   return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />;
@@ -559,17 +737,19 @@ export default function App() {
             path="/*"
             element={
               <ProtectedRoute>
-                <Layout>
-                  <Routes>
-                    <Route path="/" element={<Dashboard />} />
-                    <Route path="/jobs" element={<Jobs />} />
-                    <Route path="/tailor" element={<InstantTailor />} />
-                    <Route path="/applications" element={<Applications />} />
-                    <Route path="/approvals" element={<ApprovalQueue />} />
-                    <Route path="/interview" element={<Interview />} />
-                    <Route path="/settings" element={<Settings />} />
-                  </Routes>
-                </Layout>
+                <ProfileGate>
+                  <Layout>
+                    <Routes>
+                      <Route path="/" element={<Dashboard />} />
+                      <Route path="/jobs" element={<Jobs />} />
+                      <Route path="/tailor" element={<InstantTailor />} />
+                      <Route path="/applications" element={<Applications />} />
+                      <Route path="/approvals" element={<ApprovalQueue />} />
+                      <Route path="/interview" element={<Interview />} />
+                      <Route path="/settings" element={<Settings />} />
+                    </Routes>
+                  </Layout>
+                </ProfileGate>
               </ProtectedRoute>
             }
           />

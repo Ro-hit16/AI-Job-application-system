@@ -135,6 +135,12 @@ export const notificationsApi = {
   markAllRead: () => apiClient.patch("/notifications/read-all"),
 };
 
+// ─── Profile ──────────────────────────────────────────────────────────────────
+export const profileApi = {
+  get: () => apiClient.get<{ has_profile: boolean; has_template: boolean; profile: Record<string, unknown> }>("/profile/"),
+  setup: (data: Record<string, unknown>) => apiClient.post<{ message: string; has_profile: boolean; target_roles: string[] }>("/profile/setup", data),
+};
+
 export const interviewApi = {
   start: (data: {
     job_id?: string;
