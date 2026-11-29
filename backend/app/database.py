@@ -16,13 +16,19 @@ class Base(DeclarativeBase):
 
 
 def create_engine() -> AsyncEngine:
+    # connect_args for Neon serverless: statement_cache_size=0 avoids pgbouncer issues
+    connect_args = {}
+    if "neon.tech" in settings.DATABASE_URL or "sslmode" in settings.DATABASE_URL:
+        connect_args = {"statement_cache_size": 0, "ssl": "require"}
     return create_async_engine(
         settings.DATABASE_URL,
         pool_size=5,
         max_overflow=10,
         pool_pre_ping=True,
-        pool_recycle=3600,
-        echo=settings.DEBUG and settings.ENVIRONMENT == 'development',
+        pool_recycle=1800,   # perf: recycle connections every 30min (Neon times out at 5min idle)
+        pool_timeout=30,
+        echo=False,           # perf: disable SQL echo even in dev (use DEBUG log level instead)
+        connect_args=connect_args,
     )
 
 

@@ -1,0 +1,5 @@
+{
+  "pdf_generated": true,
+  "size_bytes": 1961,
+  "path": "C:\\Users\\rohit\\AppData\\Local\\Temp\\tmpythcberh\\test_candidate.pdf"
+}

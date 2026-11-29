@@ -1,0 +1,68 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[top=0.7cm, bottom=0.7cm, left=0.85cm, right=0.85cm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{parskip}
+
+\renewcommand{\baselinestretch}{1.08}
+\titlespacing*{\section}{0pt}{0.55em}{0.35em}
+\setlist[itemize]{topsep=0.12em, itemsep=0.16em, leftmargin=1.3em, parsep=0pt}
+\setlength{\parskip}{0.1em}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\bfseries\scshape\large}{}{0em}{}[\titlerule]
+\pagestyle{empty}
+
+\begin{document}
+
+%====================
+% Header
+%====================
+\begin{center}
+    {\LARGE \textbf{Test Candidate}} \\[0.25em]
+    \href{mailto:test@example.com}{test@example.com} \;|\; +91-9999999999 \;|\; \href{https://linkedin.com/in/linkedin.com/in/testcandidate}{LinkedIn} \;|\; \href{https://github.com/github.com/testcandidate}{GitHub}\\ 
+    Pune, Maharashtra
+\end{center}
+
+\vspace{0.1em}
+
+%====================
+\section*{Professional Summary}
+Full-Stack Developer with 3 years experience in MERN stack.
+
+%====================
+\section*{Education}
+\begin{tabularx}{\textwidth}{@{} l X r @{}}
+\textbf{B.Tech CSE} & Test University & 2022 \\
+ & 8.5 & \\[0.15em]
+\end{tabularx}
+
+%====================
+\section*{Technical Skills}
+\textbf{Languages:} Python, JavaScript \\
+\textbf{Frontend:} React.js \\
+\textbf{Database:} MongoDB
+
+%====================
+\section*{Professional Experience}
+
+\textbf{Software Engineer} \hfill Acme Corp \hfill 2022 -- Present
+\begin{itemize}
+    \item Built REST APIs serving 50K daily requests
+    \item Reduced latency by 30\%
+\end{itemize}
+
+%====================
+\section*{Projects}
+
+\textbf{Real-Time Analytics Platform} \textit{(React, Node.js, PostgreSQL)} \hfill 2024
+\begin{itemize}
+    \item Built a reactive dashboard for monitoring service health metrics with sub-second polling updates.
+    \item Implemented JWT-based role authorization and Redis caching layers for high concurrent throughput.
+\end{itemize}
+
+\end{document}
+
+...[TRUNCATED]

@@ -1,0 +1,33 @@
+{
+  "session_id": "373878fc-0d0b-4f9a-854c-4ef7e9cb316f",
+  "total_questions": 6,
+  "answers_submitted": 11,
+  "scores": {
+    "overall": 4.7,
+    "technical": 4.6,
+    "hr": 4.7,
+    "communication": 6.0
+  },
+  "verdict": "Below Average",
+  "sample_evaluation": {
+    "score": 5.0,
+    "max_score": 10,
+    "verdict": "Fair",
+    "communication_score": 6.0,
+    "depth_score": 5.0,
+    "accuracy_score": 5.0,
+    "strengths": [
+      "Addressed the core theme of the question"
+    ],
+    "improvements": [
+      "Consider referencing: websocket, redis, queue",
+      "Add quantified outcomes (e.g., 'reduced latency by 40%', 'served 50K daily users')",
+      "Elaborate further \u2014 aim for 100+ words with specific examples"
+    ],
+    "follow_up_question": "How would you handle message delivery guarantees and prevent duplicate notifications?",
+    "model_answer_hint": "Key points to cover: Event-driven architecture; Redis Pub/Sub or Kafka for messaging; WebSocket/SSE for real-time delivery; Horizontal scaling strategy.",
+    "coaching_tip": "Consider referencing: websocket, redis, queue",
+    "keyword_coverage": "0/6 key concepts mentioned",
+    "word_count": 25
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "app_name": "Multi-Agent Job Application System",
+  "environment": "development",
+  "db_host": "localhost",
+  "llm_model": "llama3",
+  "upload_dir": "./uploads",
+  "require_approval": true,
+  "smtp_configured": false
+}

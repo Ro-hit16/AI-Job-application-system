@@ -1,0 +1,4 @@
+{
+  "profile_path_format": "uploads\\09a4fd33-f73d-454d-b1df-caa52fbcf263\\profile.json",
+  "load_nonexistent_returns_none": true
+}

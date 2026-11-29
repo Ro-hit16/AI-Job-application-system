@@ -1,0 +1,4 @@
+{
+  "status": "unhealthy",
+  "error": "[Errno 11001] getaddrinfo failed"
+}

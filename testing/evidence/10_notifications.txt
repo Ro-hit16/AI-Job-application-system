@@ -1,0 +1,7 @@
+{
+  "smtp_username": "rohitdevkar301@gmail.com",
+  "smtp_password_set": false,
+  "notification_email_to": "rohitdevkar301@gmail.com",
+  "webhook_configured": false,
+  "get_notification_service_works": true
+}

@@ -122,7 +122,16 @@ class Settings(BaseSettings):
                 f"postgresql+asyncpg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
                 f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
             )
-    
+        elif (
+            "postgresql://" in self.DATABASE_URL
+            and "+asyncpg" not in self.DATABASE_URL
+            and "+aiopg" not in self.DATABASE_URL
+        ):
+            # Normalize plain postgresql:// to postgresql+asyncpg:// for async driver
+            self.DATABASE_URL = self.DATABASE_URL.replace(
+                "postgresql://", "postgresql+asyncpg://", 1
+            )
+
         if not self.DATABASE_URL_SYNC:
             self.DATABASE_URL_SYNC = self.DATABASE_URL.replace(
                 "+asyncpg", "+psycopg2"

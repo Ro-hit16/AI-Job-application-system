@@ -1,0 +1,38 @@
+{
+  "success_indicators_count": 11,
+  "success_indicators": [
+    "application submitted",
+    "application received",
+    "thank you for applying",
+    "successfully applied",
+    "your application has been sent",
+    "application sent",
+    "we've received your application",
+    "applied successfully",
+    "thanks for applying",
+    "application complete",
+    "submission successful"
+  ],
+  "known_ats_platforms": [
+    "greenhouse.io",
+    "lever.co",
+    "myworkdayjobs.com",
+    "ashbyhq.com",
+    "smartrecruiters.com",
+    "workable.com",
+    "bamboohr.com",
+    "icims.com",
+    "recruitee.com"
+  ],
+  "apply_button_selectors": [
+    "button:has-text('Easy Apply')",
+    ".jobs-apply-button",
+    "[id='indeedApplyButton']",
+    ".ia-IndeedApplyButton",
+    "button:has-text('Apply')",
+    "a:has-text('Apply')",
+    ".apply-button"
+  ],
+  "note": "DRY RUN ONLY \u2014 No real job applications submitted per user instructions.",
+  "safety_check": "NEVER marks submitted without real confirmation text on page"
+}

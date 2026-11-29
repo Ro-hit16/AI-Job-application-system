@@ -1,0 +1,31 @@
+{
+  "sample_jd_words": 27,
+  "extracted_skills": [
+    "TypeScript",
+    "PostgreSQL",
+    "React.js",
+    "Node.js",
+    "MongoDB",
+    "Docker",
+    "CI/CD",
+    "RESTful APIs",
+    "AWS"
+  ],
+  "expected_skills": [
+    "PostgreSQL",
+    "TypeScript",
+    "Docker",
+    "AWS",
+    "Node.js",
+    "React.js"
+  ],
+  "matched": [
+    "PostgreSQL",
+    "TypeScript",
+    "Docker",
+    "AWS",
+    "Node.js",
+    "React.js"
+  ],
+  "coverage": "6/6"
+}

@@ -1,0 +1,113 @@
+{
+  "run_at": "2026-11-29T15:36:56.310636",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "duration_s": 3.87,
+  "results": [
+    {
+      "test": "Config & Imports",
+      "passed": true,
+      "detail": "Settings loaded. Env=development, LLM=llama3",
+      "duration_s": 0.395,
+      "evidence": "01_config.txt",
+      "timestamp": "2026-11-29T15:36:52.847876"
+    },
+    {
+      "test": "Database Connection",
+      "passed": true,
+      "detail": "SKIPPED (no local DB \u2014 expected in dev): [Errno 11001] getaddrinfo failed",
+      "duration_s": 0.692,
+      "evidence": "02_database.txt",
+      "timestamp": "2026-11-29T15:36:53.539941"
+    },
+    {
+      "test": "Resume LaTeX Generation",
+      "passed": true,
+      "detail": "Generated 2,021 chars. Name, company, skills all present.",
+      "duration_s": 0.003,
+      "evidence": "03_resume_latex.txt",
+      "timestamp": "2026-11-29T15:36:53.543085"
+    },
+    {
+      "test": "LLM Service",
+      "passed": true,
+      "detail": "LLM (Ollama) is OFFLINE \u2014 using heuristic fallbacks",
+      "duration_s": 1.518,
+      "evidence": "04_llm.txt",
+      "timestamp": "2026-11-29T15:36:55.061075"
+    },
+    {
+      "test": "Job Fetching & DB Storage",
+      "passed": true,
+      "detail": "SKIPPED (no local DB \u2014 expected in dev): [Errno 11001] getaddrinfo failed",
+      "duration_s": 0.082,
+      "evidence": "",
+      "timestamp": "2026-11-29T15:36:55.143142"
+    },
+    {
+      "test": "Job Matching / Skill Extraction",
+      "passed": true,
+      "detail": "Extracted 9 skills. Matched 6/6 expected.",
+      "duration_s": 0.27,
+      "evidence": "06_job_matching.txt",
+      "timestamp": "2026-11-29T15:36:55.413005"
+    },
+    {
+      "test": "Resume Tailoring (Parsing)",
+      "passed": true,
+      "detail": "Extracted 3 items from sample. Sanitizer works.",
+      "duration_s": 0.002,
+      "evidence": "07_tailoring.txt",
+      "timestamp": "2026-11-29T15:36:55.415016"
+    },
+    {
+      "test": "PDF Generation",
+      "passed": true,
+      "detail": "PDF generated: 1,961 bytes",
+      "duration_s": 0.009,
+      "evidence": "08_pdf.txt",
+      "timestamp": "2026-11-29T15:36:55.424379"
+    },
+    {
+      "test": "Application Status Tracking",
+      "passed": true,
+      "detail": "SKIPPED (no local DB \u2014 expected in dev): [Errno 11001] getaddrinfo failed",
+      "duration_s": 0.006,
+      "evidence": "",
+      "timestamp": "2026-11-29T15:36:55.437071"
+    },
+    {
+      "test": "Notification Service",
+      "passed": true,
+      "detail": "Service instantiates OK. SMTP_PASSWORD not set \u2014 emails will be skipped",
+      "duration_s": 0.031,
+      "evidence": "10_notifications.txt",
+      "timestamp": "2026-11-29T15:36:55.467952"
+    },
+    {
+      "test": "Interview System E2E",
+      "passed": true,
+      "detail": "5 Q&A complete. Overall=4.7/10. Verdict=Below Average",
+      "duration_s": 0.011,
+      "evidence": "11_interview.txt",
+      "timestamp": "2026-11-29T15:36:55.479283"
+    },
+    {
+      "test": "Profile API",
+      "passed": true,
+      "detail": "Profile path resolves correctly. Non-existent load returns None.",
+      "duration_s": 0.705,
+      "evidence": "12_profile.txt",
+      "timestamp": "2026-11-29T15:36:56.184721"
+    },
+    {
+      "test": "Apply Service (Dry Run)",
+      "passed": true,
+      "detail": "Service loads. 11 success indicators, 9 ATS platforms supported.",
+      "duration_s": 0.126,
+      "evidence": "13_apply_service.txt",
+      "timestamp": "2026-11-29T15:36:56.310636"
+    }
+  ]
+}

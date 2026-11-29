@@ -27,6 +27,9 @@ export default function Interview() {
   const [evaluation, setEvaluation] = useState("");
   const [showEval, setShowEval] = useState(false);
   const [report, setReport] = useState<any>(null);
+  const [candidateName, setCandidateName] = useState("");
+  const [currentCategory, setCurrentCategory] = useState("");
+  const [evalData, setEvalData] = useState<any>(null);
 
   const recognitionRef = useRef<any>(null);
   const synthRef = useRef(window.speechSynthesis);

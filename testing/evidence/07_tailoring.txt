@@ -1,0 +1,21 @@
+{
+  "items_found": [
+    {
+      "index": 0,
+      "body": "Built RESTful APIs for client management",
+      "context": "Professional Experience Software Engineer Vivan Systems 2024 -- Present itemize"
+    },
+    {
+      "index": 1,
+      "body": "Developed React.js dashboards for internal users",
+      "context": "Professional Experience Software Engineer Vivan Systems 2024 -- Present itemize"
+    },
+    {
+      "index": 2,
+      "body": "Collaborated with cross-functional teams",
+      "context": "Professional Experience Software Engineer Vivan Systems 2024 -- Present itemize"
+    }
+  ],
+  "sanitize_check": "Test script candidate",
+  "note": "LLM-based tailoring skipped \u2014 Ollama may be offline"
+}
